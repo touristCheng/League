@@ -1,0 +1,8 @@
+.idea
+.DS_Store
+examples/
+skill_learning/outputs
+skill_learning/output*
+skill_learning/debug_
+output*
+*.pyc
