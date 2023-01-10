@@ -3,3 +3,4 @@ tqdm
 multipledispatch
 pddlgym==0.0.5
 gtimer
+termcolor
