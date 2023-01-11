@@ -4,3 +4,7 @@ multipledispatch
 pddlgym==0.0.5
 gtimer
 termcolor
+torch
+torchvision
+numpy==1.23.5
+

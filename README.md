@@ -24,8 +24,8 @@ Real-world demo:
 
 ### Environment
 * python 3.9 (Anaconda)
+* Install [robosuite](https://robosuite.ai/docs/overview.html) (**version 1.3.1**) and [RLkit](https://github.com/rail-berkeley/rlkit) by following the instructions on their websites 
 * ``pip install -r requirements.txt``
-* Install [robosuite](https://robosuite.ai/docs/overview.html) and [RLkit](https://github.com/rail-berkeley/rlkit) by following the instructions on their websites 
 * Download the environment assets [here](https://drive.google.com/file/d/12tyOf1XwQci3XnEfqO2uczU47gjjea1R/view?usp=share_link) and place it under ``robosuite_task_zoo/``
 * Download the pretrained checkpoints [here](https://drive.google.com/file/d/1Q21gPEdTNqmeNp0qynnb0xHBl38P0gQU/view?usp=sharing) and place it under the project folder
 
