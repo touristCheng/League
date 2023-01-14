@@ -243,7 +243,7 @@ class PegInHoleBase(SingleArmEnv):
                 sampler=UniformRandomSampler(
                     name=f"{obj.name}Sampler",
                     mujoco_objects=obj,
-                    x_range=[0.05, 0.08],
+                    x_range=[0.08, 0.08],
                     y_range=y_range,
                     rotation=rotation,
                     ensure_object_boundary_in_range=False,

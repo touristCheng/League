@@ -41,7 +41,7 @@ def generate():
 			bs_name = "{}/{}.sh".format(folder_name, task_seed_name)
 			local_bs = open(bs_name, "w+")
 
-			flag = "{}_{}_++++".format(exp_name, task_seed_name)
+			flag = "{}_{}_----var".format(exp_name, task_seed_name)
 			prefix = "/mnt/data2/outputs/"
 			save_dir = f"{prefix}/{flag}"
 
