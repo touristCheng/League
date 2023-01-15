@@ -2,7 +2,7 @@ import os
 import os.path as osp
 
 task_vars = ["PegInHole", "HammerPlace", "ServeCoffee"]
-seeds = [7, 8, 9, 10]
+seeds = [7, 8, 9]
 exp_name = "LearnAllStableMainExp"
 folder_name = "exp_local"
 
