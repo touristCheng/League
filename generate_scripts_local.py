@@ -2,7 +2,7 @@ import os
 import os.path as osp
 
 task_vars = ["PegInHole", "HammerPlace", "ServeCoffee"]
-seeds = [1, 2, 3, 4]
+seeds = [7, 8, 9, 10]
 exp_name = "LearnAllStableMainExp"
 folder_name = "exp_local"
 
@@ -26,7 +26,8 @@ base_3 = "python3 -u skill_learning/train_pddl_skills.py " \
          "--save_model_freq 5 " \
          "--num_eval 5 " \
          "--seed $seed " \
-         "--score_thresh 0.8"
+         "--score_thresh 0.8 " \
+         "--use_entropy_tuning"
 
 
 def generate():
@@ -41,7 +42,7 @@ def generate():
 			bs_name = "{}/{}.sh".format(folder_name, task_seed_name)
 			local_bs = open(bs_name, "w+")
 
-			flag = "{}_{}_++netsize".format(exp_name, task_seed_name)
+			flag = "{}_{}_++netsize+entropy".format(exp_name, task_seed_name)
 			prefix = "/mnt/data2/outputs/"
 			save_dir = f"{prefix}/{flag}"
 
