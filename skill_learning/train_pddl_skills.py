@@ -108,10 +108,10 @@ variant = dict(
 		fraction_goals_rollout_goals=1.,  # equal to k = 4 in HER paper
 	),
 	qf_kwargs=dict(
-		hidden_sizes=[256, 256],
+		hidden_sizes=[256, 256, 256],
 	),
 	policy_kwargs=dict(
-		hidden_sizes=[256, 256],
+		hidden_sizes=[256, 256, 256],
 	),
 	render=args.render
 )
