@@ -1,5 +1,4 @@
 export PYTHONPATH="${PYTHONPATH}:./"
 export PYTHONPATH="${PYTHONPATH}:./robosuite_task_zoo"
-export PYTHONPATH="${PYTHONPATH}:./incremetal_skill_learning"
 
 

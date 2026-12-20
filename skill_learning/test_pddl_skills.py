@@ -1,4 +1,5 @@
 import argparse
+import random
 import numpy as np
 import numpy.random as npr
 import robosuite as suite
@@ -20,23 +21,28 @@ parser.add_argument("--task", type=str, default="")
 parser.add_argument("--max_num_tries", type=int, default=1)
 parser.add_argument("--max_steps_per_skill", type=int, default=300)
 parser.add_argument("--seed", type=int, default=0)
-parser.add_argument("--render", action="store_true", default=True)
+parser.add_argument("--render", action="store_true", default=False)
 parser.add_argument("--view", type=str, default="sideview")
 parser.add_argument("--ckpt_path", type=str, default="")
 
 
 args = parser.parse_args()
 
+# seed global RNGs so env.reset() object placement is reproducible
+random.seed(args.seed)
+np.random.seed(args.seed)
+torch.manual_seed(args.seed)
+
 
 if args.task == "PegInHole":
 	from peg_in_hole_pddl import PegInHoleEnv
 	env_name = "PegInHoleEnv"
-elif args.task == "HammerPlace":
-	from hammer_place_pddl import HammerPlaceEnv
-	env_name = "HammerPlaceEnv"
-elif args.task == "ServeCoffee":
-	from serve_coffee_pddl import ServeCoffeeEnv
-	env_name = "ServeCoffeeEnv"
+elif args.task == "StowHammer":
+	from stow_hammer_pddl import StowHammerEnv
+	env_name = "StowHammerEnv"
+elif args.task == "MakeCoffee":
+	from make_coffee_pddl import MakeCoffeeEnv
+	env_name = "MakeCoffeeEnv"
 else:
 	raise NotImplementedError
 

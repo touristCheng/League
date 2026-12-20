@@ -6,3 +6,5 @@ skill_learning/output*
 skill_learning/debug_
 output*
 *.pyc
+checkpoints/
+robosuite_task_zoo/models/

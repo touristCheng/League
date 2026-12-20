@@ -4,10 +4,10 @@ from pddlgym.structs import Anti
 
 import numpy as np
 from collections import OrderedDict, namedtuple
-from robosuite_task_zoo.environments.manipulation import HammerPlaceBase
+from robosuite_task_zoo.environments.manipulation import StowHammerBase
 import robosuite.utils.transform_utils as trans
 
-class HammerPlaceEnv(HammerPlaceBase):
+class StowHammerEnv(StowHammerBase):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 
@@ -269,7 +269,7 @@ class HammerPlaceEnv(HammerPlaceBase):
 			return gp_reward
 
 		reward = 0.0
-		if HammerPlaceEnv._pick_check_success(*args, state=state, goal_sample=goal_sample):
+		if StowHammerEnv._pick_check_success(*args, state=state, goal_sample=goal_sample):
 			reward = 2.5
 		else:
 			tar_obj_state = state[args[0]]
@@ -287,7 +287,7 @@ class HammerPlaceEnv(HammerPlaceBase):
 
 	@staticmethod
 	def _pick_check_success(*args, state, goal_sample):
-		achieved_goal = HammerPlaceEnv._pick_get_achieved_goal(*args, state=state)
+		achieved_goal = StowHammerEnv._pick_get_achieved_goal(*args, state=state)
 		desired_goal = goal_sample.goal
 		assert len(achieved_goal) == len(desired_goal)
 		# check_xy = np.linalg.norm(achieved_goal[:2]-desired_goal[:2]) < 0.005
@@ -350,7 +350,7 @@ class HammerPlaceEnv(HammerPlaceBase):
 		r_reach = (1 - np.tanh(10.0 * horiz_dist)) * 0.5
 
 		r_fin = 0.
-		if HammerPlaceEnv._place_check_success(*args, state=state, goal_sample=goal_sample):
+		if StowHammerEnv._place_check_success(*args, state=state, goal_sample=goal_sample):
 			r_fin = 1.
 
 		return r_fin
@@ -364,11 +364,11 @@ class HammerPlaceEnv(HammerPlaceBase):
 
 	@staticmethod
 	def _place_check_success(*args, state, goal_sample):
-		# achieved_goal = HammerPlaceEnv._place_get_achieved_goal(*args, state=state)
+		# achieved_goal = StowHammerEnv._place_get_achieved_goal(*args, state=state)
 		# desired_goal = goal_sample.goal
 		# assert len(achieved_goal) == len(desired_goal)
-		is_open = HammerPlaceEnv._IsCabinetOpen_holds(state=state, cabinet=args[1])
-		is_in = HammerPlaceEnv._InCabinet_holds(state=state, obj=args[0], cabinet=args[1])
+		is_open = StowHammerEnv._IsCabinetOpen_holds(state=state, cabinet=args[1])
+		is_in = StowHammerEnv._InCabinet_holds(state=state, obj=args[0], cabinet=args[1])
 		grasped = state[args[0]]["grasped"]
 
 		obj_tip = state[args[0]]["tip"]
@@ -428,7 +428,7 @@ class HammerPlaceEnv(HammerPlaceBase):
 		r_open = (1 - np.tanh(10.0 * joint_diff)) * 0.55 + r_grasp
 
 		r_fin = 0.
-		if HammerPlaceEnv._open_check_success(*args, state=state, goal_sample=goal_sample):
+		if StowHammerEnv._open_check_success(*args, state=state, goal_sample=goal_sample):
 			r_fin = 1.
 
 		return max(r_reach, r_grasp, r_open, r_fin)
@@ -440,7 +440,7 @@ class HammerPlaceEnv(HammerPlaceBase):
 
 	@staticmethod
 	def _open_check_success(*args, state, goal_sample):
-		achieved_goal = HammerPlaceEnv._open_get_achieved_goal(*args, state=state)
+		achieved_goal = StowHammerEnv._open_get_achieved_goal(*args, state=state)
 		desired_goal = goal_sample.goal
 		grasped = state[args[0]]["grasped"]
 
@@ -500,7 +500,7 @@ class HammerPlaceEnv(HammerPlaceBase):
 		r_close = (1 - np.tanh(10.0 * joint_diff)) * 0.55 + r_grasp
 
 		r_fin = 0.
-		if HammerPlaceEnv._close_check_success(*args, state=state, goal_sample=goal_sample):
+		if StowHammerEnv._close_check_success(*args, state=state, goal_sample=goal_sample):
 			r_fin = 1.
 		return max(r_reach, r_grasp, r_close, r_fin)
 
@@ -511,7 +511,7 @@ class HammerPlaceEnv(HammerPlaceBase):
 
 	@staticmethod
 	def _close_check_success(*args, state, goal_sample):
-		achieved_goal = HammerPlaceEnv._open_get_achieved_goal(*args, state=state)
+		achieved_goal = StowHammerEnv._open_get_achieved_goal(*args, state=state)
 		desired_goal = goal_sample.goal
 		grasped = state[args[0]]["grasped"]
 
@@ -630,6 +630,6 @@ class HammerPlaceEnv(HammerPlaceBase):
 		self.sim.forward()
 
 	def reset(self):
-		super(HammerPlaceBase, self).reset()
+		super(StowHammerBase, self).reset()
 		for _ in range(10):
 			self.step(np.zeros(5, ), is_delta=True)

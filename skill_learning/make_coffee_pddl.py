@@ -4,10 +4,10 @@ from pddlgym.structs import Anti
 
 import numpy as np
 from collections import OrderedDict, namedtuple
-from robosuite_task_zoo.environments.manipulation import ServeCoffeeBase
+from robosuite_task_zoo.environments.manipulation import MakeCoffeeBase
 import robosuite.utils.transform_utils as trans
 
-class ServeCoffeeEnv(ServeCoffeeBase):
+class MakeCoffeeEnv(MakeCoffeeBase):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 
@@ -327,7 +327,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 			return gp_reward
 
 		reward = 0.0
-		if ServeCoffeeEnv._pick_check_success(*args, state=state, goal_sample=goal_sample):
+		if MakeCoffeeEnv._pick_check_success(*args, state=state, goal_sample=goal_sample):
 			reward = 2.5
 		else:
 			grip_dist = np.linalg.norm(tar_obj_state["grip_dist"])
@@ -344,7 +344,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 
 	@staticmethod
 	def _pick_check_success(*args, state, goal_sample):
-		achieved_goal = ServeCoffeeEnv._pick_get_achieved_goal(*args, state=state)
+		achieved_goal = MakeCoffeeEnv._pick_get_achieved_goal(*args, state=state)
 		desired_goal = goal_sample.goal
 		assert len(achieved_goal) == len(desired_goal)
 		# check_xy = np.linalg.norm(achieved_goal[:2]-desired_goal[:2]) < 0.005
@@ -405,7 +405,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 		r_open = (1 - np.tanh(10.0 * joint_diff)) * 0.55 + r_grasp
 
 		r_fin = 0.
-		if ServeCoffeeEnv._open_cabinet_check_success(*args, state=state, goal_sample=goal_sample):
+		if MakeCoffeeEnv._open_cabinet_check_success(*args, state=state, goal_sample=goal_sample):
 			r_fin = 1.
 
 		return max(r_reach, r_grasp, r_open, r_fin)
@@ -417,7 +417,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 
 	@staticmethod
 	def _open_cabinet_check_success(*args, state, goal_sample):
-		achieved_goal = ServeCoffeeEnv._open_cabinet_get_achieved_goal(*args, state=state)
+		achieved_goal = MakeCoffeeEnv._open_cabinet_get_achieved_goal(*args, state=state)
 		desired_goal = goal_sample.goal
 		grasped = state[args[0]]["grasped"]
 
@@ -477,7 +477,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 		r_close = (1 - np.tanh(10.0 * joint_diff)) * 0.55 + r_grasp
 
 		r_fin = 0.
-		if ServeCoffeeEnv._close_cabinet_check_success(*args, state=state, goal_sample=goal_sample):
+		if MakeCoffeeEnv._close_cabinet_check_success(*args, state=state, goal_sample=goal_sample):
 			r_fin = 1.
 
 		return max(r_reach, r_grasp, r_close, r_fin)
@@ -489,7 +489,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 
 	@staticmethod
 	def _close_cabinet_check_success(*args, state, goal_sample):
-		achieved_goal = ServeCoffeeEnv._close_cabinet_get_achieved_goal(*args, state=state)
+		achieved_goal = MakeCoffeeEnv._close_cabinet_get_achieved_goal(*args, state=state)
 		desired_goal = goal_sample.goal
 		grasped = state[args[0]]["grasped"]
 
@@ -561,7 +561,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 		r_reach = (1 - np.tanh(10.0 * horiz_dist)) * 0.5
 
 		r_fin = 0.
-		if ServeCoffeeEnv._insert_check_success(*args, state=state, goal_sample=goal_sample):
+		if MakeCoffeeEnv._insert_check_success(*args, state=state, goal_sample=goal_sample):
 			r_fin = 1.
 
 		return max(r_reach, r_fin)
@@ -575,7 +575,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 	def _insert_check_success(*args, state, goal_sample):
 		pod = args[0]
 		machine = args[1]
-		insert_success = ServeCoffeeEnv._In_holds(state=state, pod=pod, machine=machine)
+		insert_success = MakeCoffeeEnv._In_holds(state=state, pod=pod, machine=machine)
 		grasped = state[pod]["grasped"]
 
 		obj_tip = state[args[0]]["tip"]
@@ -639,7 +639,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 		r_open = (1 - np.tanh(5.0 * joint_diff)) * 0.65 + r_grasp
 
 		r_fin = 0.
-		if ServeCoffeeEnv._open_lid_check_success(*args, state=state, goal_sample=goal_sample):
+		if MakeCoffeeEnv._open_lid_check_success(*args, state=state, goal_sample=goal_sample):
 			r_fin = 1.
 
 		return max(r_reach, r_grasp, r_open, r_fin)
@@ -652,7 +652,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 
 	@staticmethod
 	def _open_lid_check_success(*args, state, goal_sample):
-		achieved_goal = ServeCoffeeEnv._open_lid_get_achieved_goal(*args, state=state)
+		achieved_goal = MakeCoffeeEnv._open_lid_get_achieved_goal(*args, state=state)
 		desired_goal = goal_sample.goal
 		machine_state = state[args[0]]
 		grasp_handle = machine_state["grasped"]
@@ -713,7 +713,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 		r_open = (1 - np.tanh(5.0 * joint_diff)) * 0.65 + r_grasp
 
 		r_fin = 0.
-		if ServeCoffeeEnv._close_lid_check_success(*args, state=state, goal_sample=goal_sample):
+		if MakeCoffeeEnv._close_lid_check_success(*args, state=state, goal_sample=goal_sample):
 			r_fin = 1.
 
 		return max(r_reach, r_grasp, r_open, r_fin)
@@ -726,7 +726,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 
 	@staticmethod
 	def _close_lid_check_success(*args, state, goal_sample):
-		achieved_goal = ServeCoffeeEnv._close_lid_get_achieved_goal(*args, state=state)
+		achieved_goal = MakeCoffeeEnv._close_lid_get_achieved_goal(*args, state=state)
 		desired_goal = goal_sample.goal
 		machine_state = state[args[0]]
 		grasp_handle = machine_state["grasped"]
@@ -840,7 +840,7 @@ class ServeCoffeeEnv(ServeCoffeeBase):
 		self.sim.forward()
 
 	def reset(self):
-		super(ServeCoffeeBase, self).reset()
+		super(MakeCoffeeBase, self).reset()
 		for _ in range(20):
 			self.step(np.zeros(5, ), is_delta=True)
 

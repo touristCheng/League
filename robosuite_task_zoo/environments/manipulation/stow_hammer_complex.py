@@ -20,7 +20,7 @@ import time
 
 from robosuite_task_zoo.models.hammer_place import CabinetObject
 
-class HammerPlaceBase(SingleArmEnv):
+class StowHammerBase(SingleArmEnv):
     def __init__(
         self,
         robots,
@@ -602,7 +602,7 @@ def make_env():
     controller_conf = suite.controllers.load_controller_config(default_controller="OSC_POSE",)
     controller_conf["control_delta"] = True
     options["controller_configs"] = controller_conf
-    options["env_name"] = "HammerPlaceBase"
+    options["env_name"] = "StowHammerBase"
 
     view_name = "sideview"
     options["render_camera"] = view_name

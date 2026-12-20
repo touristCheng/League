@@ -1,7 +1,10 @@
 import os
 import os.path as osp
 
-task_vars = ["PegInHole", "HammerPlace", "ServeCoffee"]
+# root directory for training outputs; override with LEAGUE_OUTPUT_DIR
+output_prefix = os.environ.get("LEAGUE_OUTPUT_DIR", "./outputs")
+
+task_vars = ["PegInHole", "StowHammer", "MakeCoffee"]
 seeds = [1, 2, 3, 4]
 exp_name = "LearnAllStableMainExp"
 folder_name = "exp_local"
@@ -42,8 +45,7 @@ def generate():
 			local_bs = open(bs_name, "w+")
 
 			flag = "{}_{}_++++".format(exp_name, task_seed_name)
-			prefix = "/mnt/data2/outputs/"
-			save_dir = f"{prefix}/{flag}"
+			save_dir = osp.join(output_prefix, flag)
 
 			local_bs.writelines(base_2.format(seed, task, save_dir))
 			local_bs.writelines(base_3)

@@ -1,4 +1,6 @@
 import argparse
+import random
+import numpy as np
 import os
 import os.path as osp
 import robosuite as suite
@@ -16,7 +18,7 @@ ptu.set_gpu_mode(torch.cuda.is_available())
 print("device: ", ptu.device)
 
 parser = argparse.ArgumentParser(description="")
-parser.add_argument("--task", type=str, default="HammerPlace")
+parser.add_argument("--task", type=str, default="StowHammer")
 parser.add_argument("--max_rounds", type=int, default=500)
 parser.add_argument("--max_num_tries", type=int, default=1)
 parser.add_argument("--max_steps_per_skill", type=int, default=300)
@@ -30,13 +32,18 @@ parser.add_argument("--save_snapshot_freq", type=int, default=30)
 parser.add_argument("--planner_update_freq", type=int, default=10)
 parser.add_argument("--num_eval", type=int, default=20)
 parser.add_argument("--score_thresh", type=float, default=0.8)
-parser.add_argument("--log_dir", type=str, default="/Users/shuocheng/Projects/outputs/output_local_debug")
+parser.add_argument("--log_dir", type=str, default="./outputs/output_local_debug")
 parser.add_argument("--resume_dir", type=str, default=None)
 parser.add_argument("--seed", type=int, default=0)
 parser.add_argument("--render", action="store_true", default=False)
 parser.add_argument("--view", type=str, default="sideview")
 parser.add_argument("--debug", action="store_true")
 args = parser.parse_args()
+
+# seed global RNGs so env.reset() object placement is reproducible
+random.seed(args.seed)
+np.random.seed(args.seed)
+torch.manual_seed(args.seed)
 
 def setup_debug():
 	args.max_rounds = 5
@@ -47,7 +54,6 @@ def setup_debug():
 	args.num_eval = 2
 	args.save_model_freq = 2
 	args.planner_update_freq = 2
-	args.render = True
 
 if args.debug:
 	print("debug mode!")
@@ -56,12 +62,12 @@ if args.debug:
 if args.task == "PegInHole":
 	from peg_in_hole_pddl import PegInHoleEnv
 	env_name = "PegInHoleEnv"
-elif args.task == "HammerPlace":
-	from hammer_place_pddl import HammerPlaceEnv
-	env_name = "HammerPlaceEnv"
-elif args.task == "ServeCoffee":
-	from serve_coffee_pddl import ServeCoffeeEnv
-	env_name = "ServeCoffeeEnv"
+elif args.task == "StowHammer":
+	from stow_hammer_pddl import StowHammerEnv
+	env_name = "StowHammerEnv"
+elif args.task == "MakeCoffee":
+	from make_coffee_pddl import MakeCoffeeEnv
+	env_name = "MakeCoffeeEnv"
 else:
 	raise NotImplementedError
 

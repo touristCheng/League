@@ -22,7 +22,7 @@ import robosuite.utils.transform_utils as T
 import time
 
 
-class ServeCoffeeBase(SingleArmEnv):
+class MakeCoffeeBase(SingleArmEnv):
     def __init__(
         self,
         robots,
@@ -642,7 +642,7 @@ def make_env():
     controller_conf = suite.controllers.load_controller_config(default_controller="OSC_POSITION",)
     controller_conf["control_delta"] = True
     options["controller_configs"] = controller_conf
-    options["env_name"] = "ServeCoffeeBase"
+    options["env_name"] = "MakeCoffeeBase"
 
     view_name = "agentview"
     options["render_camera"] = view_name
