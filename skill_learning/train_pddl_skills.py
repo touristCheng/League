@@ -130,8 +130,8 @@ for op_name, op in operators.items():
 
 SLURM_JOB_ID = os.environ.get("SLURM_JOB_ID", 0)
 PID = os.getpid()
-if not args.debug:
-	args.log_dir = args.log_dir + f"_#{SLURM_JOB_ID}_{PID}"
+# unique suffix per run (debug runs included) so concurrent runs never share a log dir
+args.log_dir = args.log_dir + f"_#{SLURM_JOB_ID}_{PID}"
 
 if args.resume_dir is None:
 	args.resume_dir = args.log_dir

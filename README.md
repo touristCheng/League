@@ -1,6 +1,6 @@
 # LEAGUE: Guided Skill Learning and Abstraction for Long-Horizon Manipulation
 
-[Shuo Cheng](https://sites.google.com/view/shuocheng), [Danfei Xu](https://faculty.cc.gatech.edu/~danfei/)
+[Shuo Cheng](https://touristcheng.github.io/), [Danfei Xu](https://faculty.cc.gatech.edu/~danfei/)
 
 Georgia Tech Robot Learning and Reasoning Lab
 
@@ -77,8 +77,8 @@ Download the [environment assets](https://drive.google.com/file/d/12tyOf1XwQci3X
 pip install gdown
 gdown 12tyOf1XwQci3XnEfqO2uczU47gjjea1R   # models.zip
 gdown 1Q21gPEdTNqmeNp0qynnb0xHBl38P0gQU   # checkpoints.zip
-unzip models.zip -d robosuite_task_zoo/   # -> robosuite_task_zoo/models/
-unzip checkpoints.zip -d .                # -> checkpoints/
+unzip models.zip -d robosuite_task_zoo/ -x "__MACOSX/*"   # -> robosuite_task_zoo/models/
+unzip checkpoints.zip -d .                                # -> checkpoints/
 ```
 
 ## Usage
@@ -125,7 +125,7 @@ python skill_learning/train_pddl_skills.py --task PegInHole --log_dir ./outputs/
 python skill_learning/train_pddl_skills.py --task PegInHole --debug                   # tiny smoke test
 ```
 
-A full run appends `_#<SLURM_JOB_ID>_<PID>` to `--log_dir`, e.g. `./outputs/peg_#0_12345`. To resume an interrupted run, pass `--resume_dir <previous log dir>`. To test a trained model, pass its log directory as `--ckpt_path`.
+Each run appends `_#<SLURM_JOB_ID>_<PID>` to `--log_dir`, e.g. `./outputs/peg_#0_12345`. To resume an interrupted run, pass `--resume_dir <previous log dir>`. To test a trained model, pass its log directory as `--ckpt_path`.
 
 ## Code Structure
 
