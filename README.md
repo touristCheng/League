@@ -79,9 +79,6 @@ gdown 12tyOf1XwQci3XnEfqO2uczU47gjjea1R   # models.zip
 gdown 1Q21gPEdTNqmeNp0qynnb0xHBl38P0gQU   # checkpoints.zip
 unzip models.zip -d robosuite_task_zoo/   # -> robosuite_task_zoo/models/
 unzip checkpoints.zip -d .                # -> checkpoints/
-# the archive uses the old task names; rename to match the code
-mv checkpoints/HammerPlace checkpoints/StowHammer
-mv checkpoints/ServeCoffee checkpoints/MakeCoffee
 ```
 
 ## Usage
